@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>뮤즈와인드 사운드 | 당신의 영감을 소리로 감아올리는 공간</title>
+<meta name="description" content="서울 금천구 독산역 인근 감성 녹음 스튜디오. 취미녹음·원데이클래스 중심. 작지만 정성 들여, 당신의 노래 한 곡을 작품으로. 예약: 010-3597-7969" />
+<meta name="theme-color" content="#FAF7F0" />
+<meta property="og:title" content="뮤즈와인드 사운드" />
+<meta property="og:description" content="당신의 영감을 소리로 감아올리는 공간 — 취미녹음·원데이클래스 녹음 스튜디오" />
+<meta property="og:type" content="website" />
+
+<!-- 폰트 CDN — 실제 렌더 여부 미확인(오프라인/일부망 차단 가능):
+     헤드라인 세리프 Nanum Myeongjo + 라틴 세리프 Cormorant Garamond / 본문 Pretendard -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+<style>
+/* =========================================================
+   뮤즈와인드 사운드 — 무드 D · EDITORIAL GREEN
+   레퍼런스 결: Outdoor Inns(딥포레스트그린+크림+대화체 절제) + Wild(세이지는 악센트로만)
+   방향: 밝은 명품형. 큰 여백 · 대형 자연광 사진 자리 · 명조 세리프 헤드라인 · 짧은 카피.
+        에디토리얼/지느(zine)형 비대칭 레이아웃. "작지만 프리미엄".
+   ========================================================= */
+:root{
+  /* --- 베이스: 크림/오프화이트 (여백의 럭셔리) --- */
+  --paper:      #FAF7F0;  /* 메인 배경 (따뜻한 오프화이트) */
+  --paper-2:    #F3EEE3;  /* 섹션 구분 (살짝 진한 크림) */
+  --paper-3:    #ECE5D6;  /* 카드/디바이더 */
+  --card:       #FFFFFF;
+
+  /* --- 그린: 딥포레스트가 주인공, 세이지는 악센트로만 --- */
+  --forest:     #1B4332;  /* 딥 포레스트그린 (헤드라인/짙은 면) */
+  --forest-2:   #143229;  /* 가장 깊은 그린 (다크 섹션) */
+  --moss:       #2D5741;  /* 중간 그린 */
+  --sage:       #7A9B84;  /* 세이지 (악센트 · 절대 지배색 아님) */
+  --sage-soft:  #A9C0AF;
+  --sage-glow:  rgba(122,155,132,.14);
+
+  /* --- 우드/뉴트럴 포인트 --- */
+  --wood:       #B08A5B;  /* 우드톤 (따뜻한 포인트) */
+  --wood-soft:  #CBAA7E;
+  --clay:       #9C6F4A;
+
+  /* --- 잉크(텍스트) --- */
+  --ink:        #2A322C;  /* 본문 (그린빛 도는 진한 잉크) */
+  --ink-soft:   #6A756D;  /* 보조 */
+  --ink-faint:  #98A199;
+  --line:       #E2DBCC;  /* 크림 위 미세 라인 */
+  --line-strong:#D2C9B5;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --shadow-xs: 0 1px 2px rgba(27,67,50,.05);
+  --shadow-sm: 0 6px 22px rgba(27,67,50,.07);
+  --shadow-md: 0 18px 50px rgba(27,67,50,.10);
+  --shadow-lg: 0 34px 80px rgba(20,50,41,.14);
+
+  --maxw: 1200px;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  font-family:'Pretendard Variable','Pretendard',system-ui,sans-serif;
+  color:var(--ink); background:var(--paper);
+  line-height:1.78; letter-spacing:-.003em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+
+.serif{ font-family:'Nanum Myeongjo',serif; font-weight:700; letter-spacing:-.01em; }
+.latin{ font-family:'Cormorant Garamond',serif; font-weight:500; }
+
+a:focus-visible, button:focus-visible{ outline:3px solid var(--forest); outline-offset:3px; border-radius:6px; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 32px; }
+
+.ico{ width:1em; height:1em; display:inline-block; vertical-align:-.125em; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+
+/* =========================================================
+   이미지 플레이스홀더 (오너가 대형 자연광 사진으로 교체)
+   교체법: .ph 안 내용 지우고 <img src="..." alt="..."> 삽입
+   무드 D는 크림톤 위 은은한 세이지 그러데이션 — 자연광 사진 자리
+   ========================================================= */
+.ph{
+  position:relative; overflow:hidden; isolation:isolate;
+  background:
+    radial-gradient(120% 100% at 28% 18%, rgba(169,192,175,.5), transparent 58%),
+    radial-gradient(120% 100% at 90% 90%, rgba(203,170,126,.35), transparent 60%),
+    linear-gradient(155deg,#EEE8DA 0%,#E3EAE0 55%,#DCE6DC 100%);
+  color:var(--moss);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:11px; text-align:center; border-radius:var(--r-lg);
+}
+.ph::after{ content:""; position:absolute; inset:0; z-index:-1; opacity:.35; mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.ph .ph-ico{ width:40px; height:40px; opacity:.55; stroke:var(--moss); stroke-width:1.3; }
+.ph .ph-label{ font-family:'Nanum Myeongjo',serif; font-size:.94rem; font-weight:700; color:var(--forest); }
+.ph .ph-sub{ font-size:.74rem; color:var(--ink-soft); letter-spacing:.02em; }
+
+/* =========================================================
+   상단 헤더 — 얇고 조용하게(속삭이듯)
+   ========================================================= */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  transition:background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.topbar.scrolled{
+  background:rgba(250,247,240,.86);
+  backdrop-filter:blur(14px) saturate(130%);
+  -webkit-backdrop-filter:blur(14px) saturate(130%);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 24px rgba(27,67,50,.06);
+}
+.topbar .wrap{ display:flex; align-items:center; justify-content:space-between; height:76px; }
+.brand{ display:flex; align-items:center; gap:13px; }
+.brand .logo-mark{
+  width:40px; height:40px; border-radius:50%; flex-shrink:0;
+  background:var(--forest); color:var(--paper);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 14px rgba(27,67,50,.22);
+}
+.brand .logo-mark .ico{ width:21px; height:21px; stroke:var(--wood-soft); }
+.brand-name{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:1.1rem; line-height:1.1; color:var(--forest); }
+.brand-name small{ display:block; font-family:'Cormorant Garamond',serif; font-size:.72rem; font-weight:500; color:var(--sage); letter-spacing:.26em; margin-top:2px; }
+
+.top-cta{ display:flex; gap:10px; align-items:center; }
+
+.btn{
+  position:relative; overflow:hidden;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:'Pretendard Variable','Pretendard',sans-serif;
+  font-weight:600; font-size:.95rem; cursor:pointer; white-space:nowrap;
+  border:none; border-radius:999px; padding:13px 26px;
+  transition:transform .2s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease), color .25s var(--ease);
+  min-height:48px;
+}
+.btn .ico{ width:1.05em; height:1.05em; }
+.btn:active{ transform:scale(.97); }
+.btn-book{ background:var(--forest); color:var(--paper); box-shadow:0 8px 22px rgba(27,67,50,.22); }
+.btn-book:hover{ background:var(--forest-2); transform:translateY(-2px); box-shadow:0 12px 30px rgba(27,67,50,.32); }
+.btn-call{ background:transparent; color:var(--forest); border:1.5px solid var(--line-strong); }
+.btn-call:hover{ border-color:var(--forest); background:var(--sage-glow); transform:translateY(-2px); }
+.btn-ghost{ background:var(--card); color:var(--forest); border:1.5px solid var(--line-strong); box-shadow:var(--shadow-xs); }
+.btn-ghost:hover{ background:var(--paper-2); transform:translateY(-2px); }
+.topbar .btn{ padding:10px 20px; font-size:.88rem; min-height:42px; }
+
+/* =========================================================
+   히어로 — 넉넉한 여백 + 대형 자연광 사진 + 짧은 대화체 카피
+   ========================================================= */
+.hero{ position:relative; padding:150px 0 90px; }
+.hero-grid{ display:grid; grid-template-columns:1.02fr 1.05fr; gap:60px; align-items:center; }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  color:var(--moss); font-family:'Cormorant Garamond',serif; font-weight:600;
+  font-size:1.05rem; letter-spacing:.22em; text-transform:uppercase; margin-bottom:26px;
+}
+.eyebrow::before{ content:""; width:30px; height:1px; background:var(--wood); }
+.hero h1{
+  font-family:'Nanum Myeongjo',serif; font-weight:800;
+  font-size:clamp(2.5rem,6.2vw,4.3rem); line-height:1.24;
+  letter-spacing:-.02em; color:var(--forest); margin-bottom:28px;
+}
+.hero h1 em{ font-style:normal; color:var(--wood); position:relative; }
+.hero .lead{
+  font-family:'Nanum Myeongjo',serif; font-weight:400;
+  font-size:clamp(1.1rem,2.4vw,1.4rem); line-height:1.75; color:var(--moss);
+  margin-bottom:20px; max-width:440px;
+}
+.hero .sub{ font-size:1.02rem; color:var(--ink-soft); max-width:430px; margin-bottom:38px; }
+.hero-cta{ display:flex; flex-wrap:wrap; gap:13px; }
+.hero-cta .btn{ font-size:1rem; padding:16px 32px; min-height:56px; }
+.hero-note{ margin-top:30px; font-size:.9rem; color:var(--ink-soft); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.hero-note .dot{ width:3px; height:3px; border-radius:50%; background:var(--sage); }
+
+/* 히어로 우측 — 큰 세로 사진 프레임(자연광) + 얇은 우드 프레임 겹침 */
+.hero-visual{ position:relative; }
+.hero-visual .ph{ aspect-ratio:4/5; box-shadow:var(--shadow-lg); }
+.hero-visual::before{
+  content:""; position:absolute; inset:0; transform:translate(22px,22px);
+  border:1px solid var(--wood-soft); border-radius:var(--r-lg); z-index:-1; opacity:.7;
+}
+/* 떠 있는 인용 카드 (에디토리얼 감성) */
+.quote-card{
+  position:absolute; left:-26px; bottom:38px; z-index:3;
+  background:var(--card); border:1px solid var(--line); border-radius:var(--r-md);
+  padding:18px 22px; max-width:230px; box-shadow:var(--shadow-md);
+}
+.quote-card .qm{ font-family:'Cormorant Garamond',serif; font-size:2.4rem; line-height:.4; color:var(--sage); }
+.quote-card p{ font-family:'Nanum Myeongjo',serif; font-size:.96rem; line-height:1.6; color:var(--forest); margin-top:8px; }
+
+/* =========================================================
+   섹션 공통
+   ========================================================= */
+.section{ position:relative; padding:130px 0; }
+.section.alt{ background:var(--paper-2); }
+.section.dark{ background:var(--forest); color:var(--paper); }
+.section-head{ max-width:640px; margin:0 auto 72px; }
+.section-head.center{ text-align:center; }
+.kicker{
+  display:inline-flex; align-items:center; gap:12px;
+  color:var(--wood); font-family:'Cormorant Garamond',serif; font-weight:600;
+  font-size:1.05rem; letter-spacing:.28em; text-transform:uppercase; margin-bottom:20px;
+}
+.kicker::before{ content:""; width:28px; height:1px; background:var(--wood); }
+.center .kicker{ justify-content:center; }
+.center .kicker::after{ content:""; width:28px; height:1px; background:var(--wood); }
+.section-head h2{
+  font-family:'Nanum Myeongjo',serif; font-weight:800;
+  font-size:clamp(1.9rem,4.4vw,2.8rem); line-height:1.32; color:var(--forest);
+  letter-spacing:-.02em; margin-bottom:18px;
+}
+.section.dark .section-head h2{ color:var(--paper); }
+.section-head p{ color:var(--ink-soft); font-size:1.05rem; }
+.section.dark .section-head p{ color:rgba(250,247,240,.7); }
+
+/* =========================================================
+   소개 — 에디토리얼 비대칭(지느형): 큰 세리프 리드 + 사진 오프셋
+   ========================================================= */
+.editorial{ display:grid; grid-template-columns:1.15fr .85fr; gap:70px; align-items:start; }
+.editorial .lead-copy .num{ font-family:'Cormorant Garamond',serif; font-size:1.1rem; letter-spacing:.2em; color:var(--wood); margin-bottom:22px; }
+.editorial .lead-copy h3{
+  font-family:'Nanum Myeongjo',serif; font-weight:700;
+  font-size:clamp(1.6rem,3.4vw,2.3rem); line-height:1.5; color:var(--forest);
+  letter-spacing:-.02em; margin-bottom:30px;
+}
+.editorial .lead-copy h3 em{ font-style:normal; color:var(--moss); border-bottom:2px solid var(--sage-soft); padding-bottom:2px; }
+.editorial .lead-copy p{ color:var(--ink-soft); font-size:1.04rem; margin-bottom:20px; }
+.editorial .lead-copy p b{ color:var(--forest); font-weight:600; }
+.editorial-tags{ display:flex; flex-wrap:wrap; gap:9px; margin-top:30px; }
+.tag{
+  display:inline-flex; align-items:center; gap:7px;
+  background:var(--card); color:var(--moss); font-weight:500; font-size:.86rem;
+  padding:8px 16px; border-radius:999px; border:1px solid var(--line);
+  transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s;
+}
+.tag:hover{ transform:translateY(-2px); box-shadow:var(--shadow-sm); border-color:var(--sage-soft); }
+.tag .ico{ width:15px; height:15px; color:var(--sage); }
+/* 소개 사진: 위로 살짝 튀어나온 오프셋(에디토리얼) */
+.editorial-photo{ position:relative; margin-top:40px; }
+.editorial-photo .ph{ aspect-ratio:3/4; }
+.editorial-photo .cap{
+  margin-top:14px; font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1rem; color:var(--ink-soft); text-align:right; letter-spacing:.01em;
+}
+
+/* =========================================================
+   서비스 7종 — 리스트형 에디토리얼(넘버링 + 얇은 라인)
+   ========================================================= */
+.svc-list{ border-top:1px solid var(--line-strong); }
+.svc-row{
+  display:grid; grid-template-columns:auto 1fr auto; gap:28px; align-items:center;
+  padding:30px 8px; border-bottom:1px solid var(--line);
+  transition:background .25s var(--ease), padding-left .25s var(--ease);
+}
+.svc-row:hover{ background:var(--card); padding-left:20px; box-shadow:var(--shadow-xs); }
+.svc-row .n{ font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--wood); min-width:44px; }
+.svc-row .body h3{ font-family:'Nanum Myeongjo',serif; font-weight:700; font-size:1.3rem; color:var(--forest); margin-bottom:5px; }
+.svc-row .body p{ color:var(--ink-soft); font-size:.98rem; max-width:560px; }
+.svc-row .ico-wrap{ width:52px; height:52px; border-radius:50%; background:var(--sage-glow); color:var(--moss); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.svc-row .ico-wrap .ico{ width:24px; height:24px; }
+.svc-cta-row{
+  display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between;
+  margin-top:44px; padding:30px 34px; border-radius:var(--r-lg);
+  background:var(--forest); color:var(--paper);
+}
+.svc-cta-row .t{ font-family:'Nanum Myeongjo',serif; font-size:1.2rem; }
+.svc-cta-row .t small{ display:block; font-family:inherit; font-size:.86rem; color:rgba(250,247,240,.66); font-weight:400; margin-top:4px; }
+.svc-cta-row .btn-book{ background:var(--wood); color:#241a08; }
+.svc-cta-row .btn-book:hover{ background:var(--wood-soft); }
+.svc-foot{ text-align:center; margin-top:28px; color:var(--ink-soft); font-size:.92rem; }
+.svc-foot .ico{ width:15px; height:15px; color:var(--wood); vertical-align:-.15em; margin-right:4px; }
+
+/* =========================================================
+   편의 — 조용한 4셀
+   ========================================================= */
+.amen-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.amen{ text-align:center; padding:14px; }
+.amen .amen-ico{
+  width:64px; height:64px; margin:0 auto 18px; border-radius:50%;
+  background:var(--card); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; color:var(--moss);
+  box-shadow:var(--shadow-xs); transition:transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+.amen:hover .amen-ico{ transform:translateY(-4px); box-shadow:var(--shadow-sm); }
+.amen .amen-ico .ico{ width:28px; height:28px; }
+.amen strong{ display:block; font-family:'Nanum Myeongjo',serif; font-weight:700; color:var(--forest); font-size:1.04rem; margin-bottom:4px; }
+.amen span{ color:var(--ink-soft); font-size:.86rem; }
+
+/* =========================================================
+   위치 + 영업시간
+   ========================================================= */
+.loc-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:34px; align-items:stretch; }
+.map-box{ border-radius:var(--r-lg); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-sm); min-height:440px; }
+.map-box .ph{ height:100%; border-radius:0; }
+.loc-side{ display:flex; flex-direction:column; gap:22px; }
+.info-card{ background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:34px; box-shadow:var(--shadow-xs); }
+.info-card h3{ font-family:'Nanum Myeongjo',serif; font-weight:700; color:var(--forest); font-size:1.22rem; margin-bottom:22px; display:flex; align-items:center; gap:10px; }
+.info-card h3 .ico{ width:22px; height:22px; color:var(--wood); }
+.info-row{ display:flex; gap:14px; padding:15px 0; border-bottom:1px solid var(--line); align-items:flex-start; }
+.info-row:last-of-type{ border-bottom:none; }
+.info-row .ic{ width:36px; height:36px; border-radius:10px; background:var(--sage-glow); color:var(--moss); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.info-row .ic .ico{ width:19px; height:19px; }
+.info-row .val{ font-size:.98rem; padding-top:5px; }
+.info-row .val b{ color:var(--forest); font-weight:600; }
+.info-row .val small{ display:block; color:var(--ink-soft); font-size:.85rem; margin-top:3px; }
+.map-link{ display:inline-flex; align-items:center; gap:8px; margin-top:20px; color:var(--forest); font-weight:700; font-size:.96rem; transition:gap .2s var(--ease); }
+.map-link .ico{ width:17px; height:17px; }
+.map-link:hover{ gap:12px; text-decoration:underline; }
+.hours-table{ width:100%; border-collapse:collapse; }
+.hours-table td{ padding:14px 0; border-bottom:1px solid var(--line); font-size:1rem; }
+.hours-table tr:last-child td{ border-bottom:none; }
+.hours-table td:first-child{ color:var(--ink-soft); }
+.hours-table td:last-child{ text-align:right; font-weight:600; color:var(--forest); }
+.hours-table tr.off td:last-child{ color:var(--clay); }
+.hours-note{ margin-top:20px; font-size:.9rem; color:var(--ink-soft); line-height:1.7; background:var(--sage-glow); padding:16px 18px; border-radius:var(--r-sm); display:flex; gap:10px; align-items:flex-start; }
+.hours-note .ico{ width:18px; height:18px; color:var(--moss); flex-shrink:0; margin-top:2px; }
+
+/* =========================================================
+   최종 CTA — 딥 포레스트 면(대비 반전)
+   ========================================================= */
+.cta-final{
+  position:relative; overflow:hidden;
+  background:var(--forest); color:var(--paper);
+  border-radius:var(--r-xl); padding:88px 40px; text-align:center; box-shadow:var(--shadow-lg);
+}
+.cta-final::before{ content:""; position:absolute; inset:0; z-index:0;
+  background:radial-gradient(600px 340px at 82% 6%, rgba(122,155,132,.28), transparent 62%),
+            radial-gradient(500px 320px at 8% 96%, rgba(176,138,91,.24), transparent 60%); }
+.cta-final > *{ position:relative; z-index:1; }
+.cta-final .kicker{ color:var(--wood-soft); justify-content:center; }
+.cta-final .kicker::before, .cta-final .kicker::after{ background:var(--wood-soft); }
+.cta-final h2{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:clamp(1.9rem,4.6vw,2.9rem); line-height:1.34; margin-bottom:18px; letter-spacing:-.02em; }
+.cta-final p{ color:rgba(250,247,240,.78); font-size:1.06rem; margin-bottom:38px; }
+.cta-final .btns{ display:flex; flex-wrap:wrap; gap:13px; justify-content:center; }
+.cta-final .btn{ font-size:1rem; padding:16px 30px; min-height:56px; }
+.cta-final .btn-book{ background:var(--wood); color:#241a08; }
+.cta-final .btn-book:hover{ background:var(--wood-soft); }
+.cta-final .btn-call{ background:transparent; color:var(--paper); border:1.5px solid rgba(250,247,240,.4); }
+.cta-final .btn-call:hover{ background:rgba(250,247,240,.1); }
+.cta-final .btn-ghost{ background:rgba(250,247,240,.1); color:var(--paper); border:1.5px solid rgba(250,247,240,.3); box-shadow:none; }
+.cta-final .btn-ghost:hover{ background:rgba(250,247,240,.18); }
+.cta-phone{ margin-top:34px; font-family:'Cormorant Garamond',serif; font-size:1.7rem; font-weight:600; letter-spacing:.04em; }
+.cta-phone a{ color:var(--wood-soft); border-bottom:1px solid rgba(203,170,126,.4); padding-bottom:2px; }
+.cta-phone a:hover{ color:var(--paper); }
+
+/* =========================================================
+   푸터
+   ========================================================= */
+footer{ background:var(--forest-2); color:rgba(250,247,240,.72); padding:82px 0 130px; }
+footer .wrap{ display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:44px; }
+footer .brand-name{ color:var(--paper); }
+footer .brand .logo-mark{ background:rgba(250,247,240,.08); }
+footer .brand .logo-mark .ico{ stroke:var(--wood-soft); }
+footer h4{ color:var(--wood-soft); font-family:'Cormorant Garamond',serif; font-size:1rem; letter-spacing:.22em; text-transform:uppercase; margin-bottom:18px; }
+footer p, footer a{ font-size:.94rem; line-height:2; color:rgba(250,247,240,.7); }
+footer a:hover{ color:var(--paper); }
+.foot-slogan{ font-family:'Nanum Myeongjo',serif; color:var(--sage-soft); font-size:1.02rem; margin:16px 0; line-height:1.7; }
+.foot-line{ display:flex; align-items:flex-start; gap:10px; margin-bottom:6px; }
+.foot-line .ico{ width:17px; height:17px; color:var(--sage); flex-shrink:0; margin-top:6px; }
+.foot-sns{ display:flex; gap:12px; margin-top:8px; }
+.foot-sns a{ width:44px; height:44px; border-radius:50%; background:rgba(250,247,240,.06); border:1px solid rgba(250,247,240,.12); display:flex; align-items:center; justify-content:center; color:var(--sage-soft); transition:background .2s var(--ease), transform .2s var(--ease); }
+.foot-sns a .ico{ width:20px; height:20px; }
+.foot-sns a:hover{ background:var(--wood); color:#241a08; transform:translateY(-3px); }
+.foot-bottom{ border-top:1px solid rgba(250,247,240,.1); margin-top:48px; padding-top:26px; text-align:center; font-size:.82rem; color:rgba(250,247,240,.45); }
+
+/* 모바일 하단 플로팅 CTA */
+.mobile-cta{
+  position:fixed; left:0; right:0; bottom:0; z-index:90; display:none;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom)); gap:12px;
+  background:rgba(250,247,240,.92);
+  backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-top:1px solid var(--line);
+  box-shadow:0 -8px 30px rgba(27,67,50,.1);
+}
+.mobile-cta .btn{ flex:1; font-size:.98rem; min-height:52px; }
+
+/* 스크롤 리빌 */
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease), transform .8s var(--ease); }
+.reveal.in{ opacity:1; transform:none; }
+.reveal.d1{ transition-delay:.08s; } .reveal.d2{ transition-delay:.16s; }
+.reveal.d3{ transition-delay:.24s; } .reveal.d4{ transition-delay:.32s; }
+
+/* =========================================================
+   반응형
+   ========================================================= */
+@media (max-width:1024px){
+  .hero-grid{ grid-template-columns:1fr; gap:52px; }
+  .hero-visual{ max-width:440px; margin:0 auto; width:100%; }
+  .editorial{ grid-template-columns:1fr; gap:48px; }
+  .editorial-photo{ margin-top:0; max-width:440px; }
+}
+@media (max-width:900px){
+  .amen-grid{ grid-template-columns:repeat(2,1fr); gap:30px; }
+  .loc-grid{ grid-template-columns:1fr; }
+  .map-box{ min-height:320px; }
+  footer .wrap{ grid-template-columns:1fr 1fr; }
+  .section{ padding:96px 0; }
+  .hero{ padding:130px 0 70px; }
+}
+@media (max-width:640px){
+  .wrap{ padding:0 22px; }
+  .top-cta{ display:none; }
+  .mobile-cta{ display:flex; }
+  .svc-row{ grid-template-columns:auto 1fr; gap:18px; padding:24px 4px; }
+  .svc-row .ico-wrap{ display:none; }
+  .svc-cta-row{ flex-direction:column; align-items:flex-start; }
+  .section{ padding:76px 0; }
+  .section-head{ margin-bottom:48px; }
+  .cta-final{ padding:60px 24px; }
+  footer{ padding:64px 0 130px; }
+  footer .wrap{ grid-template-columns:1fr; gap:32px; }
+  .brand-name small{ display:none; }
+  .quote-card{ left:12px; bottom:12px; max-width:190px; padding:14px 16px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; scroll-behavior:auto !important; }
+  .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG 아이콘 스프라이트 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4M8 21h8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 4v16M14 7v10M18 9v6M22 12h0"/></symbol>
+    <symbol id="i-headphone" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="4" height="7" rx="2"/><rect x="18" y="14" width="4" height="7" rx="2"/></symbol>
+    <symbol id="i-piano" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v9M16 4v9M3 13h18"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4"/></symbol>
+    <symbol id="i-voice" viewBox="0 0 24 24"><path d="M12 3v18M8 7v10M16 7v10M4 10v4M20 10v4"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="9" r="2"/><circle cx="10.5" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="18.5" cy="9" r="2"/><path d="M8 15.5c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5c0 2-1.5 3.5-4 3.5s-4-1.5-4-3.5Z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 13l1.5-4.5A2 2 0 0 1 8.4 7h7.2a2 2 0 0 1 1.9 1.5L19 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><circle cx="7" cy="15.5" r="1"/><circle cx="17" cy="15.5" r="1"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+    <symbol id="i-wc" viewBox="0 0 24 24"><circle cx="7" cy="4" r="2"/><path d="M7 8a2 2 0 0 0-2 2v5h1.5v5h1v-5H8v-5"/><circle cx="17" cy="4" r="2"/><path d="M15 15l1.2-4.5a1 1 0 0 1 1.6 0L19 15h-1.3v5h-1.4v-5Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-subway" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l-2 1M16 21l2 1"/><circle cx="8.5" cy="14" r="1"/><circle cx="15.5" cy="14" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c0-8 6-14 16-14 0 10-6 16-16 14Z"/><path d="M4 20c4-6 8-8 12-9"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8S9 8 8 6.5 9 4 10 4.5 12 8 12 8Zm0 0s3 0 4-1.5S15 4 14 4.5 12 8 12 8Z"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 8l3-4 3 4"/></symbol>
+    <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 22V10"/><path d="M12 12C8 12 5 9 5 5c4 0 7 3 7 7Zm0-2c0-4 3-7 7-7 0 4-3 7-7 7Z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== 상단 헤더 ===================== -->
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="뮤즈와인드 사운드 홈">
+      <span class="logo-mark" aria-hidden="true"><svg class="ico"><use href="#i-mic"/></svg></span>
+      <span class="brand-name">뮤즈와인드 사운드<small>MUZEWIND SOUND</small></span>
+    </a>
+    <nav class="top-cta" aria-label="빠른 예약">
+      <a class="btn btn-call" href="tel:010-3597-7969"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전화</a>
+      <a class="btn btn-book" href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener">네이버 예약</a>
+    </nav>
+  </div>
+</header>
+
+<a id="top"></a>
+
+<!-- ===================== 히어로 ===================== -->
+<section class="hero" aria-label="소개 배너">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow reveal">독산역 도보 7분 · 작은 녹음실</span>
+        <h1 class="reveal d1">
+          작지만,<br />
+          정성 들여<br />
+          <em>당신의 한 곡</em>을.
+        </h1>
+        <p class="lead serif reveal d2">당신의 영감을<br />소리로 감아올리는 공간.</p>
+        <p class="sub reveal d2">노래가 좋아서 오는 곳. 처음이어도, 비전공자여도 괜찮아요. 조용히, 그러나 제대로 남겨드릴게요.</p>
+        <div class="hero-cta reveal d3">
+          <a class="btn btn-book" href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-headphone"/></svg> 네이버로 예약</a>
+          <a class="btn btn-call" href="tel:010-3597-7969"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 010-3597-7969</a>
+        </div>
+        <p class="hero-note reveal d3">
+          <span>화~일 12:00–21:00</span><span class="dot" aria-hidden="true"></span>
+          <span>월요일 휴무</span><span class="dot" aria-hidden="true"></span>
+          <span>반려동물 동반 가능</span>
+        </p>
+      </div>
+
+      <div class="hero-visual reveal d2">
+        <!-- 사진 교체: 아래 .ph를 <img src="hero.jpg" alt="자연광 드는 녹음 부스"> 로.
+             무드 D는 '자연광 드는 밝은 부스/인테리어' 가로세로 4:5 사진이 어울려요. -->
+        <div class="ph" role="img" aria-label="자연광 스튜디오 사진 자리">
+          <svg class="ph-ico"><use href="#i-mic"/></svg>
+          <span class="ph-label">자연광 드는 부스</span>
+          <span class="ph-sub">4:5 세로 사진 자리 · 교체 예정</span>
+        </div>
+        <div class="quote-card" aria-hidden="true">
+          <span class="qm">“</span>
+          <p>소리치지 않아도, 좋은 건 전해져요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 소개 (에디토리얼 비대칭) ===================== -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="editorial">
+      <div class="lead-copy reveal">
+        <div class="num latin">01 — Our Space</div>
+        <h3>"잘 불러야 오는 곳"이 아니라,<br /><em>노래가 좋아서</em> 오는 곳이에요.</h3>
+        <p>많은 분들이 "나는 전공자도 아닌데…" 하며 녹음을 망설여요. 뮤즈와인드 사운드는 바로 그런 분들을 위한 <b>작은 녹음실</b>이에요.</p>
+        <p>혼자 편하게 녹음하는 <b>셀프레코딩</b>부터, 손을 잡아주는 <b>보컬 디렉팅</b>, 처음이라도 부담 없는 <b>원데이클래스</b>까지. 좋아하는 노래 한 곡을 나만의 음원으로 남기는 일을 함께해요.</p>
+        <div class="editorial-tags" aria-label="이런 분께 추천">
+          <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg> 노래 취미가 있는 분</span>
+          <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg> 선물용 음원</span>
+          <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-ring"/></svg> 웨딩·가족 녹음</span>
+          <span class="tag"><svg class="ico" aria-hidden="true"><use href="#i-seed"/></svg> 녹음이 처음인 분</span>
+        </div>
+      </div>
+      <div class="editorial-photo reveal d2">
+        <!-- 사진 교체: .ph를 <img src="interior.jpg" alt="스튜디오 내부"> 로. 3:4 세로 -->
+        <div class="ph" role="img" aria-label="스튜디오 내부 사진 자리">
+          <svg class="ph-ico"><use href="#i-wave"/></svg>
+          <span class="ph-label">스튜디오 내부 · 부스</span>
+          <span class="ph-sub">3:4 세로 사진 자리 · 교체 예정</span>
+        </div>
+        <p class="cap">— 조용한 오후, 독산의 작은 녹음실</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 서비스 7종 (리스트 에디토리얼) ===================== -->
+<section class="section alt" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Services</span>
+      <h2>이런 녹음을 함께해요</h2>
+      <p>무엇을 골라야 할지 모르겠다면, 전화 한 통이면 목적에 맞게 안내해드려요.</p>
+    </div>
+
+    <div class="svc-list">
+      <div class="svc-row reveal">
+        <span class="n latin">01</span>
+        <div class="body"><h3>셀프레코딩</h3><p>혼자 편하게, 내 페이스대로. 부담 없이 내 목소리를 녹음해보는 시간.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-mic"/></svg></span>
+      </div>
+      <div class="svc-row reveal">
+        <span class="n latin">02</span>
+        <div class="body"><h3>원데이클래스</h3><p>녹음이 처음이어도 괜찮아요. 하루 만에 한 곡, 나만의 음원으로.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-sun"/></svg></span>
+      </div>
+      <div class="svc-row reveal">
+        <span class="n latin">03</span>
+        <div class="body"><h3>메인룸 녹음</h3><p>제대로 된 스튜디오 사운드로. 퀄리티 있게 남기고 싶은 한 곡.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-headphone"/></svg></span>
+      </div>
+      <div class="svc-row reveal">
+        <span class="n latin">04</span>
+        <div class="body"><h3>보컬·피아노 디렉팅</h3><p>혼자가 어렵다면 옆에서 함께. 더 좋은 소리를 찾아드려요.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-piano"/></svg></span>
+      </div>
+      <div class="svc-row reveal">
+        <span class="n latin">05</span>
+        <div class="body"><h3>퍼스널보이스</h3><p>나만의 목소리를 다듬고 담는 개인 맞춤 녹음.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-voice"/></svg></span>
+      </div>
+      <div class="svc-row reveal">
+        <span class="n latin">06</span>
+        <div class="body"><h3>작곡·편곡</h3><p>내 이야기를 담은 곡으로. 만들고 싶은 음악을 함께 그려요.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-note"/></svg></span>
+      </div>
+      <div class="svc-row reveal">
+        <span class="n latin">07</span>
+        <div class="body"><h3>웨딩·가족 녹음</h3><p>소중한 사람의 목소리를 오래 남기는, 특별한 날의 선물.</p></div>
+        <span class="ico-wrap" aria-hidden="true"><svg class="ico"><use href="#i-ring"/></svg></span>
+      </div>
+    </div>
+
+    <div class="svc-cta-row reveal">
+      <div class="t">뭐가 맞을지 모르겠다면?<small>전화 한 통이면 딱 맞는 걸 안내해드려요.</small></div>
+      <a class="btn btn-book" href="tel:010-3597-7969"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 010-3597-7969</a>
+    </div>
+    <p class="svc-foot reveal"><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg> 이용 요금은 상담·예약 시 안내해드려요.</p>
+  </div>
+</section>
+
+<!-- ===================== 편의 ===================== -->
+<section class="section" id="amenities">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">Convenience</span>
+      <h2>편하게 오세요</h2>
+      <p>혼자 와도, 함께 와도, 반려동물과 함께여도 괜찮은 공간이에요.</p>
+    </div>
+    <div class="amen-grid">
+      <div class="amen reveal"><div class="amen-ico" aria-hidden="true"><svg class="ico"><use href="#i-paw"/></svg></div><strong>반려동물 동반</strong><span>함께 와도 괜찮아요</span></div>
+      <div class="amen reveal d1"><div class="amen-ico" aria-hidden="true"><svg class="ico"><use href="#i-car"/></svg></div><strong>주차 가능</strong><span>차로 오셔도 편하게</span></div>
+      <div class="amen reveal d2"><div class="amen-ico" aria-hidden="true"><svg class="ico"><use href="#i-wifi"/></svg></div><strong>무선인터넷</strong><span>와이파이 이용 가능</span></div>
+      <div class="amen reveal d3"><div class="amen-ico" aria-hidden="true"><svg class="ico"><use href="#i-wc"/></svg></div><strong>남녀 화장실 구분</strong><span>깔끔하게 이용</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 위치 + 영업시간 ===================== -->
+<section class="section alt" id="location">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">Location &amp; Hours</span>
+      <h2>오시는 길 &amp; 영업시간</h2>
+      <p>독산역 2번 출구에서 도보 약 7분. 지하철로 편하게 오세요.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="map-box reveal">
+        <!-- 지도 교체: .ph 자리에 네이버/구글 지도 iframe 삽입 -->
+        <div class="ph" role="img" aria-label="지도 자리">
+          <svg class="ph-ico"><use href="#i-map"/></svg>
+          <span class="ph-label">서울 금천구 가산디지털1로 30</span>
+          <span class="ph-sub">지하1층 B105·106호 · 네이버 지도 임베드 예정</span>
+        </div>
+      </div>
+      <div class="loc-side reveal d1">
+        <div class="info-card">
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 오시는 길</h3>
+          <div class="info-row">
+            <span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-home"/></svg></span>
+            <div class="val"><b>서울 금천구 가산디지털1로 30</b><small>지하1층 B105·106호</small></div>
+          </div>
+          <div class="info-row">
+            <span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-subway"/></svg></span>
+            <div class="val"><b>독산역 2번 출구</b><small>도보 약 7분</small></div>
+          </div>
+          <div class="info-row">
+            <span class="ic" aria-hidden="true"><svg class="ico"><use href="#i-car"/></svg></span>
+            <div class="val"><b>주차 가능</b></div>
+          </div>
+          <a class="map-link" href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener">네이버 지도로 길찾기 <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="info-card">
+          <h3><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> 영업시간</h3>
+          <table class="hours-table"><tbody>
+            <tr><td>화 ~ 일</td><td>12:00 – 21:00</td></tr>
+            <tr class="off"><td>월요일</td><td>휴무</td></tr>
+          </tbody></table>
+          <p class="hours-note"><svg class="ico" aria-hidden="true"><use href="#i-leaf"/></svg> 주말은 상황에 따라 탄력 운영해요. 방문 전 전화로 확인해주시면 더 확실해요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 최종 CTA ===================== -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <span class="kicker">Reservation</span>
+      <h2>내 목소리를 남길 준비,<br />되셨나요?</h2>
+      <p>망설이지 말고 편하게 연락 주세요. 처음이어도 하나부터 챙겨드려요.</p>
+      <div class="btns">
+        <a class="btn btn-book" href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-headphone"/></svg> 네이버 예약</a>
+        <a class="btn btn-call" href="tel:010-3597-7969"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전화하기</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/muzewind_sound/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg> 인스타 DM</a>
+      </div>
+      <p class="cta-phone"><a href="tel:010-3597-7969">010 · 3597 · 7969</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 푸터 ===================== -->
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="margin-bottom:6px;">
+        <span class="logo-mark" aria-hidden="true"><svg class="ico"><use href="#i-mic"/></svg></span>
+        <span class="brand-name">뮤즈와인드 사운드<small>MUZEWIND SOUND</small></span>
+      </div>
+      <p class="foot-slogan">당신의 영감을<br />소리로 감아올리는 공간</p>
+      <div class="foot-sns">
+        <a href="https://www.instagram.com/muzewind_sound/" target="_blank" rel="noopener" aria-label="인스타그램"><svg class="ico" aria-hidden="true"><use href="#i-insta"/></svg></a>
+        <a href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener" aria-label="네이버 플레이스"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg></a>
+        <a href="tel:010-3597-7969" aria-label="전화"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p class="foot-line"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> <a href="tel:010-3597-7969">010-3597-7969</a></p>
+      <p class="foot-line"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> 서울 금천구 가산디지털1로 30<br />지하1층 B105·106호</p>
+      <p class="foot-line"><svg class="ico" aria-hidden="true"><use href="#i-subway"/></svg> 독산역 2번 출구 도보 7분</p>
+    </div>
+    <div>
+      <h4>Hours</h4>
+      <p>화 ~ 일 · 12:00 – 21:00<br />월요일 휴무<br /><span style="color:var(--sage-soft);">주말 탄력 운영</span></p>
+      <h4 style="margin-top:24px;">Bookmark</h4>
+      <p><a href="#services">서비스 보기</a><br /><a href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener">네이버 예약</a></p>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="foot-bottom">© 뮤즈와인드 사운드 · 서울 금천구 가산디지털1로 30 지하1층 · 010-3597-7969</p>
+  </div>
+</footer>
+
+<!-- ===================== 모바일 하단 플로팅 CTA ===================== -->
+<nav class="mobile-cta" aria-label="빠른 예약 (모바일)">
+  <a class="btn btn-call" href="tel:010-3597-7969"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 전화하기</a>
+  <a class="btn btn-book" href="https://m.place.naver.com/place/1858623061/home" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-headphone"/></svg> 네이버 예약</a>
+</nav>
+
+<script>
+/* 헤더 스크롤 상태 */
+(function(){
+  var bar = document.getElementById('topbar');
+  var onScroll = function(){ if(window.scrollY > 40){ bar.classList.add('scrolled'); } else { bar.classList.remove('scrolled'); } };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive:true });
+})();
+/* 스크롤 리빌 */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){ els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
+
+</body>
+</html>

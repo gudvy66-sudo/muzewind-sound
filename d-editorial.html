@@ -108,6 +108,126 @@ a:focus-visible, button:focus-visible{ outline:3px solid var(--forest); outline-
 .ph .ph-sub{ font-size:.74rem; color:var(--ink-soft); letter-spacing:.02em; }
 
 /* =========================================================
+   실제 사진 프레임 (.photo)
+   — 스튜디오 사진은 '어두운 무드' → 밝은 크림 여백과 대비시켜 고급스럽게.
+   — .photo 안에 <img> 넣으면 프레임+살짝 어두운 비네트가 자동으로 얹힌다.
+   — 사진 위에 글자 얹을 땐 .photo.has-cap 사용(하단 그라데이션으로 가독성 확보).
+   ========================================================= */
+.photo{
+  position:relative; overflow:hidden; isolation:isolate;
+  border-radius:var(--r-lg); background:var(--forest-2);
+  box-shadow:var(--shadow-md);
+}
+.photo img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform 1.1s var(--ease);
+}
+.photo:hover img{ transform:scale(1.035); }
+/* 어두운 사진 가장자리를 살짝 눌러 크림 배경과 자연스럽게 맞물리게 */
+.photo::after{
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  box-shadow:inset 0 0 90px 6px rgba(20,50,41,.35);
+  border-radius:inherit;
+}
+/* 사진 위 캡션(그라데이션 오버레이 위 텍스트) */
+.photo .photo-cap{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:38px 26px 22px;
+  background:linear-gradient(to top, rgba(15,38,30,.82) 0%, rgba(15,38,30,.4) 45%, transparent 100%);
+  color:var(--paper);
+}
+.photo .photo-cap .pc-title{ font-family:'Nanum Myeongjo',serif; font-weight:700; font-size:1.06rem; letter-spacing:.01em; }
+.photo .photo-cap .pc-sub{ font-size:.82rem; color:rgba(250,247,240,.82); margin-top:3px; }
+/* 초록 네온 상징 강조용 작은 배지 */
+.photo .neon-badge{
+  position:absolute; top:16px; left:16px; z-index:2;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 13px; border-radius:999px;
+  background:rgba(15,38,30,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  border:1px solid rgba(122,155,132,.5);
+  font-size:.76rem; font-weight:600; color:var(--sage-soft); letter-spacing:.02em;
+}
+.photo .neon-badge .dot{ width:7px; height:7px; border-radius:50%; background:#5FE39C; box-shadow:0 0 8px 1px rgba(95,227,156,.9); }
+
+/* =========================================================
+   오디오 플레이어 (.player) — "들어보기" 은은한 UI
+   — 자동재생 안 함(브라우저가 막고 유저도 짜증). 유저가 버튼 눌러야 재생.
+   — 지금은 mp3 파일이 없어서 '샘플 준비중' 상태. 형이 mp3 주면 data-src만 채우면 됨.
+   ========================================================= */
+.player{
+  display:flex; align-items:center; gap:16px;
+  background:var(--card); border:1px solid var(--line);
+  border-radius:999px; padding:12px 20px 12px 12px;
+  box-shadow:var(--shadow-sm); max-width:440px;
+}
+.player .play-btn{
+  flex-shrink:0; width:52px; height:52px; border-radius:50%; border:none; cursor:pointer;
+  background:var(--forest); color:var(--paper);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 6px 18px rgba(27,67,50,.28);
+  transition:transform .2s var(--ease), background .25s var(--ease);
+}
+.player .play-btn:hover{ background:var(--forest-2); transform:scale(1.06); }
+.player .play-btn:active{ transform:scale(.95); }
+.player .play-btn .ico{ width:22px; height:22px; stroke-width:2; }
+.player .play-btn .ic-pause{ display:none; }
+.player.playing .play-btn .ic-play{ display:none; }
+.player.playing .play-btn .ic-pause{ display:block; }
+.player .p-body{ flex:1; min-width:0; }
+.player .p-top{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:8px; }
+.player .p-title{ font-family:'Nanum Myeongjo',serif; font-weight:700; font-size:.98rem; color:var(--forest); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.player .p-tag{ flex-shrink:0; font-size:.72rem; color:var(--ink-soft); letter-spacing:.02em; }
+/* 미니멀 파형(막대) — 재생 중일 때만 애니메이션 */
+.player .wave{ display:flex; align-items:center; gap:3px; height:22px; }
+.player .wave span{
+  width:3px; height:30%; border-radius:3px; background:var(--sage-soft);
+  transition:background .25s var(--ease);
+}
+.player.playing .wave span{ background:var(--moss); animation:bar 1s var(--ease) infinite; }
+.player.playing .wave span:nth-child(1){ animation-delay:0s; }
+.player.playing .wave span:nth-child(2){ animation-delay:.12s; }
+.player.playing .wave span:nth-child(3){ animation-delay:.24s; }
+.player.playing .wave span:nth-child(4){ animation-delay:.36s; }
+.player.playing .wave span:nth-child(5){ animation-delay:.48s; }
+.player.playing .wave span:nth-child(6){ animation-delay:.6s; }
+.player.playing .wave span:nth-child(7){ animation-delay:.72s; }
+.player.playing .wave span:nth-child(8){ animation-delay:.84s; }
+.player.playing .wave span:nth-child(9){ animation-delay:.96s; }
+.player.playing .wave span:nth-child(10){ animation-delay:.4s; }
+.player.playing .wave span:nth-child(11){ animation-delay:.7s; }
+.player.playing .wave span:nth-child(12){ animation-delay:.2s; }
+@keyframes bar{ 0%,100%{ height:25%; } 50%{ height:100%; } }
+/* 안내 문구(샘플 준비중 등) */
+.player-note{ margin-top:12px; font-size:.82rem; color:var(--ink-soft); display:flex; align-items:center; gap:7px; }
+.player-note .ico{ width:15px; height:15px; color:var(--sage); flex-shrink:0; }
+@media (prefers-reduced-motion:reduce){
+  .player.playing .wave span{ animation:none; height:60%; }
+}
+
+/* =========================================================
+   작업물 / 유튜브 임베드 (.works-frame)
+   — 16:9 반응형. .photo 프레임(우드 그림자)을 재활용하되,
+     iframe 클릭을 막지 않도록 비네트/스케일 효과는 끈다.
+   ========================================================= */
+.works-frame{ max-width:840px; margin:0 auto; }
+.works-media{
+  position:relative; aspect-ratio:16/9; width:100%;
+  border:1px solid var(--line-strong);
+}
+.works-media iframe{
+  position:absolute; inset:0; width:100%; height:100%;
+  border:0; display:block; z-index:2;
+}
+/* iframe 위엔 비네트/hover 스케일이 클릭을 방해하므로 제거 */
+.works-media::after{ display:none; }
+.works-media:hover img{ transform:none; }
+.works-cap{
+  margin-top:16px; text-align:center;
+  font-family:'Cormorant Garamond',serif; font-style:italic;
+  font-size:1.05rem; letter-spacing:.03em; color:var(--ink-soft);
+}
+
+/* =========================================================
    상단 헤더 — 얇고 조용하게(속삭이듯)
    ========================================================= */
 .topbar{
@@ -459,6 +579,8 @@ footer a:hover{ color:var(--paper); }
     <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8S9 8 8 6.5 9 4 10 4.5 12 8 12 8Zm0 0s3 0 4-1.5S15 4 14 4.5 12 8 12 8Z"/></symbol>
     <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 8l3-4 3 4"/></symbol>
     <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 22V10"/><path d="M12 12C8 12 5 9 5 5c4 0 7 3 7 7Zm0-2c0-4 3-7 7-7 0 4-3 7-7 7Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13a1 1 0 0 0 1.5.87l11-6.5a1 1 0 0 0 0-1.74l-11-6.5A1 1 0 0 0 7 5.5Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1.2" fill="currentColor" stroke="none"/></symbol>
   </defs>
 </svg>
 
@@ -500,15 +622,59 @@ footer a:hover{ color:var(--paper); }
           <span>월요일 휴무</span><span class="dot" aria-hidden="true"></span>
           <span>반려동물 동반 가능</span>
         </p>
+
+        <!-- =========================================================
+             오디오 플레이어 — "들어보기"
+             · 자동재생 안 함(브라우저가 막고, 유저도 짜증남). 유저가 ▶ 눌러야 재생.
+             · 지금은 mp3 파일이 없어서 '샘플 준비중' 상태 → 파형 애니메이션만.
+             · 형이 mp3 주면: 아래 <audio>의 src를 채우고, 이 주석 위 data-src="" 도 채우면 됨.
+               (JS가 data-src 있으면 실제 재생, 없으면 데모 파형만 돌림)
+             ========================================================= -->
+        <div class="reveal d3" style="margin-top:30px;">
+          <div class="player" id="hero-player" data-src="">
+            <button class="play-btn" type="button" aria-label="샘플 사운드 재생" aria-pressed="false">
+              <svg class="ico ic-play" aria-hidden="true"><use href="#i-play"/></svg>
+              <svg class="ico ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            </button>
+            <div class="p-body">
+              <div class="p-top">
+                <span class="p-title">스튜디오 사운드 샘플</span>
+                <span class="p-tag" id="hero-player-tag">준비중</span>
+              </div>
+              <div class="wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <!-- 실제 오디오 파일 자리. 형이 mp3 주면 여기 src 채우고 위 data-src="images/sample.mp3" 로 -->
+            <audio id="hero-audio" preload="none">
+              <!-- <source src="images/sample.mp3" type="audio/mpeg" /> -->
+            </audio>
+          </div>
+          <p class="player-note">
+            <svg class="ico" aria-hidden="true"><use href="#i-note"/></svg>
+            <span id="hero-player-note">샘플 음원 준비중이에요 · 재생 버튼을 누르면 미리보기가 돌아가요</span>
+          </p>
+        </div>
       </div>
 
       <div class="hero-visual reveal d2">
-        <!-- 사진 교체: 아래 .ph를 <img src="hero.jpg" alt="자연광 드는 녹음 부스"> 로.
-             무드 D는 '자연광 드는 밝은 부스/인테리어' 가로세로 4:5 사진이 어울려요. -->
-        <div class="ph" role="img" aria-label="자연광 스튜디오 사진 자리">
-          <svg class="ph-ico"><use href="#i-mic"/></svg>
-          <span class="ph-label">자연광 드는 부스</span>
-          <span class="ph-sub">4:5 세로 사진 자리 · 교체 예정</span>
+        <!-- 실제 사진: 녹음 부스 — 벽에 초록 네온사인 "MuzeWindSound"(브랜드 상징).
+             어두운 무드 사진 ↔ 밝은 크림 배경 대비로 고급스럽게.
+             원본(1.7MB)은 이미지 압축본(WebP 185KB / JPEG 폴백 292KB)으로 교체 완료.
+             원본 파일은 images/studio-booth.jpg 로 보존됨. -->
+        <div class="photo" style="aspect-ratio:4/5;">
+          <picture>
+            <source srcset="images/studio-booth-opt.webp" type="image/webp" />
+            <img src="images/studio-booth-opt.jpg"
+                 alt="뮤즈와인드 사운드 녹음 부스 — 벽에 초록 네온사인, 야마하 키보드와 마이크가 놓인 아늑한 공간"
+                 loading="lazy" decoding="async" width="1200" height="1786" />
+          </picture>
+          <span class="neon-badge" aria-hidden="true"><span class="dot"></span> 초록 네온 사인, 우리 상징</span>
+          <div class="photo-cap">
+            <div class="pc-title">우리의 녹음 부스</div>
+            <div class="pc-sub">아늑한 어둠 속, 마이크 앞에서</div>
+          </div>
         </div>
         <div class="quote-card" aria-hidden="true">
           <span class="qm">“</span>
@@ -536,14 +702,44 @@ footer a:hover{ color:var(--paper); }
         </div>
       </div>
       <div class="editorial-photo reveal d2">
-        <!-- 사진 교체: .ph를 <img src="interior.jpg" alt="스튜디오 내부"> 로. 3:4 세로 -->
-        <div class="ph" role="img" aria-label="스튜디오 내부 사진 자리">
-          <svg class="ph-ico"><use href="#i-wave"/></svg>
-          <span class="ph-label">스튜디오 내부 · 부스</span>
-          <span class="ph-sub">3:4 세로 사진 자리 · 교체 예정</span>
+        <!-- 실제 사진: 컨트롤룸/메인 데스크 — 우드톤, 스피커·모니터·마이크, 어두운 무드.
+             원본(1.9MB)은 이미지 압축본(WebP 212KB / JPEG 폴백 321KB)으로 교체 완료.
+             원본 파일은 images/studio-control.jpg 로 보존됨. -->
+        <div class="photo" style="aspect-ratio:3/4;">
+          <picture>
+            <source srcset="images/studio-control-opt.webp" type="image/webp" />
+            <img src="images/studio-control-opt.jpg"
+                 alt="뮤즈와인드 사운드 컨트롤룸 — 우드톤 데스크에 모니터 스피커와 마이크가 놓인 메인 작업 공간"
+                 loading="lazy" decoding="async" width="1200" height="1786" />
+          </picture>
         </div>
         <p class="cap">— 조용한 오후, 독산의 작은 녹음실</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 작업물 / 유튜브 임베드 ===================== -->
+<section class="section" id="works">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">Works</span>
+      <h2>작업물 들어보기</h2>
+      <p>스튜디오에서 함께 만든 결과물이에요.</p>
+    </div>
+    <!-- 유튜브 반응형 임베드(16:9). 클릭해야 재생(자동재생 안 함).
+         nocookie 도메인 + loading="lazy"로 초기 로딩 부담 최소화.
+         영상 교체: 아래 src 끝의 영상 ID(EMK-nYJ0vos)만 바꾸면 됨. -->
+    <div class="works-frame reveal d1">
+      <div class="photo works-media">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/EMK-nYJ0vos?rel=0"
+          title="뮤즈와인드 사운드 작업물 미리보기 영상"
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+      <p class="works-cap latin">작업물 미리보기 · Muzewind Sound</p>
     </div>
   </div>
 </section>
@@ -740,6 +936,56 @@ footer a:hover{ color:var(--paper); }
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
   els.forEach(function(el){ io.observe(el); });
+})();
+
+/* 오디오 플레이어 — "들어보기"
+   · 자동재생 절대 안 함(유저가 버튼 눌러야 재생). 브라우저 정책·UX 둘 다 존중.
+   · data-src가 채워져 있으면 실제 mp3 재생, 비어 있으면 '데모 파형'만 돌림(샘플 준비중).
+   · 다른 오디오/영상이 재생되면 자연스레 겹치니, 재생 중 표시는 이 플레이어 상태로만 관리. */
+(function(){
+  var player = document.getElementById('hero-player');
+  if(!player) return;
+  var btn   = player.querySelector('.play-btn');
+  var audio = document.getElementById('hero-audio');
+  var tag   = document.getElementById('hero-player-tag');
+  var note  = document.getElementById('hero-player-note');
+  var src   = (player.getAttribute('data-src') || '').trim();
+  var hasAudio = src.length > 0;
+
+  /* data-src가 있으면 실제 오디오 소스 연결 */
+  if(hasAudio){
+    audio.src = src;
+    if(tag)  tag.textContent = '들어보기';
+    if(note) note.textContent = '재생 버튼을 누르면 샘플을 들려드려요';
+  }
+
+  function setPlaying(on){
+    player.classList.toggle('playing', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '샘플 사운드 일시정지' : '샘플 사운드 재생');
+  }
+
+  btn.addEventListener('click', function(){
+    var playing = player.classList.contains('playing');
+    if(hasAudio){
+      if(playing){ audio.pause(); }
+      else {
+        /* 유저 클릭에서 시작 → 브라우저가 허용. 실패해도 UI는 데모로 유지 */
+        var p = audio.play();
+        if(p && p.catch){ p.catch(function(){ setPlaying(true); }); }
+      }
+    } else {
+      /* 파일 없음 → 데모 파형만 토글 */
+      setPlaying(!playing);
+      return;
+    }
+    setPlaying(!playing);
+  });
+
+  /* 실제 오디오면 상태 이벤트로 동기화(끝나면 멈춤 등) */
+  audio.addEventListener('play',  function(){ setPlaying(true); });
+  audio.addEventListener('pause', function(){ setPlaying(false); });
+  audio.addEventListener('ended', function(){ setPlaying(false); });
 })();
 </script>
 

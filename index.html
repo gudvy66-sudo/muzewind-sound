@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>뮤즈와인드 사운드 — 컨셉 3가지, 골라보세요</title>
+<meta name="description" content="뮤즈와인드 사운드 웹사이트 3가지 무드 시안. 어둠·고급 / 밝음·따뜻 / 모던·감각 중에서 골라보세요." />
+<meta name="theme-color" content="#0E241A" />
+<meta name="robots" content="noindex" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+
+<style>
+:root{
+  --bg:      #0B1D14;
+  --bg-2:    #10261B;
+  --panel:   #14301F;
+  --ink:     #EAF2EC;
+  --ink-soft:#9DB3A6;
+  --sage:    #74C69D;
+  --mint:    #95D5B2;
+  --gold:    #C6A15B;
+  --line:    rgba(148,213,178,.14);
+  --ease:    cubic-bezier(.22,.61,.36,1);
+  --maxw:    1120px;
+}
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  font-family:'Pretendard Variable','Pretendard',system-ui,sans-serif;
+  color:var(--ink); background:var(--bg); line-height:1.7;
+  letter-spacing:-.005em; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden; min-height:100vh;
+}
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
+.serif{ font-family:'Nanum Myeongjo',serif; }
+.mono{ font-family:'Space Grotesk',sans-serif; }
+.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 22px; }
+
+a:focus-visible, button:focus-visible{ outline:3px solid var(--sage); outline-offset:3px; border-radius:8px; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* 배경 은은한 글로우 */
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(800px 500px at 82% -8%, rgba(116,198,157,.1), transparent 60%),
+    radial-gradient(700px 500px at 5% 100%, rgba(198,161,91,.07), transparent 60%);
+}
+.page{ position:relative; z-index:1; }
+
+/* ── 히어로 ── */
+.top{ text-align:center; padding:76px 22px 34px; max-width:760px; margin:0 auto; }
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(198,161,91,.1); color:var(--gold);
+  border:1px solid rgba(198,161,91,.3); padding:7px 15px; border-radius:999px;
+  font-size:.8rem; font-weight:500; letter-spacing:.02em; margin-bottom:24px;
+}
+.badge .dot{ width:6px; height:6px; border-radius:50%; background:var(--gold); }
+.top .mark{ font-family:'Space Grotesk',sans-serif; font-size:.78rem; letter-spacing:.34em; color:var(--sage); text-transform:uppercase; margin-bottom:14px; }
+.top h1{
+  font-family:'Nanum Myeongjo',serif; font-weight:800;
+  font-size:clamp(2rem,5.5vw,3.2rem); line-height:1.28; letter-spacing:-.02em; margin-bottom:18px;
+}
+.top h1 .g{
+  background:linear-gradient(105deg,var(--mint),var(--sage) 55%,var(--gold));
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+}
+.top p{ color:var(--ink-soft); font-size:1.04rem; line-height:1.8; }
+.top .slogan{ font-family:'Nanum Myeongjo',serif; color:var(--mint); font-size:1rem; margin-top:14px; }
+.top .hint{
+  margin-top:22px; display:inline-flex; align-items:center; gap:8px;
+  font-size:.86rem; color:var(--ink-soft);
+  background:var(--panel); border:1px solid var(--line); padding:9px 16px; border-radius:999px;
+}
+
+/* ── 3카드 그리드 ── */
+.picks{ padding:20px 0 30px; }
+.grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.card{
+  position:relative; display:flex; flex-direction:column;
+  background:var(--panel); border:1px solid var(--line); border-radius:20px; overflow:hidden;
+  transition:transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
+}
+.card:hover{ transform:translateY(-8px); box-shadow:0 30px 60px rgba(0,0,0,.5); border-color:rgba(148,213,178,.3); }
+
+/* 미니 프리뷰 (각 무드의 진짜 색으로 만든 축소 목업) */
+.preview{ position:relative; aspect-ratio:16/11; overflow:hidden; border-bottom:1px solid var(--line); }
+.pv-tag{
+  position:absolute; top:12px; left:12px; z-index:3;
+  font-family:'Space Grotesk',sans-serif; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase;
+  padding:5px 10px; border-radius:6px; font-weight:600;
+}
+.pv-inner{ position:absolute; inset:0; padding:26px 22px; display:flex; flex-direction:column; justify-content:center; gap:8px; }
+.pv-eyebrow{ font-size:.6rem; letter-spacing:.12em; opacity:.9; }
+.pv-h{ font-size:1.15rem; line-height:1.22; font-weight:800; letter-spacing:-.02em; }
+.pv-sub{ font-size:.62rem; line-height:1.5; opacity:.72; max-width:76%; }
+.pv-btns{ display:flex; gap:7px; margin-top:6px; }
+.pv-btn{ font-size:.56rem; padding:5px 11px; border-radius:999px; font-weight:600; }
+.pv-btn.o{ background:transparent; }
+
+/* A. Dark Luxe 프리뷰 */
+.pv-a{ background:radial-gradient(120% 100% at 78% 8%, rgba(198,161,91,.18), transparent 55%), linear-gradient(150deg,#153a2b 0%,#0c2419 55%,#07160F 100%); color:#EAF2EC; }
+.pv-a .pv-eyebrow{ color:#C6A15B; }
+.pv-a .pv-h{ font-family:'Nanum Myeongjo',serif; }
+.pv-a .pv-btn{ background:linear-gradient(135deg,#E4C77E,#C6A15B); color:#241a08; }
+.pv-a .pv-btn.o{ border:1px solid rgba(198,161,91,.5); color:#E4C77E; }
+.pv-a .pv-tag{ background:rgba(198,161,91,.16); color:#E4C77E; }
+
+/* B. Warm Light 프리뷰 */
+.pv-b{ background:radial-gradient(120% 100% at 80% 6%, rgba(116,198,157,.32), transparent 56%), radial-gradient(120% 100% at 5% 100%, rgba(217,190,154,.4), transparent 58%), linear-gradient(160deg,#FBF3E6 0%,#F1E7D5 55%,#EBF3EA 100%); color:#2F5D4A; }
+.pv-b .pv-eyebrow{ color:#40916C; }
+.pv-b .pv-h{ font-family:'Nanum Myeongjo',serif; }
+.pv-b .pv-sub{ color:#6B7A6F; opacity:1; }
+.pv-b .pv-btn{ background:linear-gradient(135deg,#40916C,#2F5D4A); color:#FFF; }
+.pv-b .pv-btn.o{ border:1px solid #40916C; color:#2F5D4A; }
+.pv-b .pv-tag{ background:rgba(169,131,90,.16); color:#8A6A3E; }
+
+/* C. Modern Fresh 프리뷰 (밝은 화이트+민트) */
+.pv-c{ background:radial-gradient(120% 100% at 90% 2%, rgba(82,209,154,.28), transparent 56%), radial-gradient(120% 100% at 2% 100%, rgba(45,106,79,.14), transparent 58%), linear-gradient(135deg,#FFFFFF 0%,#F1FBF5 60%,#E8F9F0 100%); color:#10231A; }
+.pv-c .pv-eyebrow{ color:#2D6A4F; }
+.pv-c .pv-h{ font-weight:800; letter-spacing:-.04em; font-size:1.3rem; }
+.pv-c .pv-sub{ color:#566B5F; opacity:1; }
+.pv-c .pv-btn{ background:#52D19A; color:#08281C; border-radius:5px; }
+.pv-c .pv-btn.o{ border:2px solid #2D6A4F; color:#2D6A4F; border-radius:5px; }
+.pv-c .pv-tag{ background:rgba(45,106,79,.14); color:#2D6A4F; border-radius:4px; }
+
+/* 카드 본문 */
+.card-body{ padding:24px 22px 26px; display:flex; flex-direction:column; flex:1; }
+.card-letter{
+  position:absolute; top:-14px; right:20px; z-index:4;
+  width:44px; height:44px; border-radius:12px;
+  font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.3rem;
+  display:flex; align-items:center; justify-content:center;
+  color:#08281C; box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+.cl-a{ background:linear-gradient(135deg,#E4C77E,#C6A15B); }
+.cl-b{ background:linear-gradient(135deg,#D9BE9A,#A9835A); color:#FFF; }
+.cl-c{ background:linear-gradient(135deg,#7CE0B4,#52D19A); }
+.card h2{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:1.3rem; margin-bottom:4px; }
+.card .en{ font-family:'Space Grotesk',sans-serif; font-size:.74rem; letter-spacing:.14em; color:var(--sage); text-transform:uppercase; margin-bottom:14px; }
+.card .desc{ color:var(--ink-soft); font-size:.92rem; line-height:1.72; margin-bottom:18px; flex:1; }
+.card .desc b{ color:var(--ink); font-weight:600; }
+.swatches{ display:flex; gap:7px; margin-bottom:20px; }
+.sw{ width:26px; height:26px; border-radius:8px; border:1px solid rgba(255,255,255,.1); }
+.card .go{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  background:linear-gradient(135deg,var(--sage),#40916C); color:#062018;
+  font-weight:600; font-size:.96rem; padding:14px 18px; border-radius:12px;
+  transition:transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.card .go:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(45,106,79,.4); }
+.card .go .arr{ transition:transform .2s var(--ease); }
+.card .go:hover .arr{ transform:translateX(4px); }
+
+/* ── 안내(오너용) ── */
+.notes{ margin:34px auto 20px; }
+.notes-box{
+  background:var(--bg-2); border:1px solid var(--line); border-radius:18px;
+  padding:28px 26px;
+}
+.notes-box h3{ font-family:'Nanum Myeongjo',serif; font-weight:800; font-size:1.1rem; margin-bottom:14px; color:var(--mint); }
+.notes-box ul{ list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:10px 26px; }
+.notes-box li{ position:relative; padding-left:20px; color:var(--ink-soft); font-size:.9rem; line-height:1.6; }
+.notes-box li::before{ content:"›"; position:absolute; left:2px; color:var(--gold); font-weight:700; }
+.notes-box li b{ color:var(--ink); font-weight:600; }
+
+footer{ text-align:center; padding:40px 22px 60px; color:var(--ink-soft); font-size:.82rem; line-height:1.9; }
+footer .line{ width:40px; height:1px; background:var(--line); margin:0 auto 18px; }
+footer a{ color:var(--sage); }
+
+@media (max-width:860px){
+  .grid{ grid-template-columns:1fr; gap:26px; max-width:440px; margin:0 auto; }
+  .notes-box ul{ grid-template-columns:1fr; }
+  .top{ padding:56px 22px 28px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *{ animation:none !important; scroll-behavior:auto !important; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <span class="badge"><span class="dot" aria-hidden="true"></span> 웹사이트 시안 · 컨셉 3종</span>
+    <div class="mark">Muzewind Sound</div>
+    <h1 class="serif">뮤즈와인드 사운드<br /><span class="g">웹사이트, 3가지 무드</span></h1>
+    <p>같은 정보·같은 구성, <b style="color:var(--ink)">분위기(색·질감)만 다르게</b> 3가지로 만들었어요.<br />아래 3개를 열어보고 마음에 드는 걸 골라주세요.</p>
+    <p class="slogan serif">"당신의 영감을 소리로 감아올리는 공간"</p>
+    <div class="hint">👉 각 카드의 버튼을 누르면 실제 사이트가 새 탭으로 열려요</div>
+  </header>
+
+  <main class="picks">
+    <div class="wrap">
+      <div class="grid">
+
+        <!-- A -->
+        <article class="card">
+          <div class="preview pv-a">
+            <span class="pv-tag">A · Dark</span>
+            <div class="pv-inner">
+              <span class="pv-eyebrow">독산역 도보 7분</span>
+              <span class="pv-h">당신의 노래를,<br />작품으로</span>
+              <span class="pv-sub">비전공자도 스튜디오 퀄리티로 남기는 아늑한 공간</span>
+              <span class="pv-btns"><span class="pv-btn">네이버 예약</span><span class="pv-btn o">전화</span></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-letter cl-a" aria-hidden="true">A</span>
+            <h2 class="serif">어둠 · 고급</h2>
+            <span class="en">Dark Luxe</span>
+            <p class="desc">짙은 딥그린블랙 배경에 <b>절제된 골드 포인트</b>. 조명 낮춘 프리미엄 녹음실 같은 시네마틱한 무드예요. 고급스럽고 묵직한 첫인상.</p>
+            <div class="swatches" aria-hidden="true">
+              <span class="sw" style="background:#07160F"></span>
+              <span class="sw" style="background:#12291E"></span>
+              <span class="sw" style="background:#52B788"></span>
+              <span class="sw" style="background:#C6A15B"></span>
+              <span class="sw" style="background:#E4C77E"></span>
+            </div>
+            <a class="go" href="a-dark.html" target="_blank" rel="noopener">A안 열어보기 <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- B -->
+        <article class="card">
+          <div class="preview pv-b">
+            <span class="pv-tag">B · Warm</span>
+            <div class="pv-inner">
+              <span class="pv-eyebrow">독산역 도보 7분</span>
+              <span class="pv-h">당신의 노래를,<br />작품으로</span>
+              <span class="pv-sub">노래가 좋아서 오는 곳. 누구나 편하게 찾는 따뜻한 공간</span>
+              <span class="pv-btns"><span class="pv-btn">네이버 예약</span><span class="pv-btn o">전화</span></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-letter cl-b" aria-hidden="true">B</span>
+            <h2 class="serif">밝음 · 따뜻</h2>
+            <span class="en">Warm Light</span>
+            <p class="desc">크림/아이보리 배경에 <b>세이지그린 + 우드톤</b>. 밝고 편안해서 부담 없이 다가오는 무드예요. 비전공자·처음 오는 분에게 친근한 결.</p>
+            <div class="swatches" aria-hidden="true">
+              <span class="sw" style="background:#FBF7EF"></span>
+              <span class="sw" style="background:#EFE2CF"></span>
+              <span class="sw" style="background:#74C69D"></span>
+              <span class="sw" style="background:#40916C"></span>
+              <span class="sw" style="background:#A9835A"></span>
+            </div>
+            <a class="go" href="b-warm.html" target="_blank" rel="noopener">B안 열어보기 <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- C -->
+        <article class="card">
+          <div class="preview pv-c">
+            <span class="pv-tag">C · Modern</span>
+            <div class="pv-inner">
+              <span class="pv-eyebrow">독산역 도보 7분</span>
+              <span class="pv-h">당신의 노래를,<br />작품으로</span>
+              <span class="pv-sub">큰 타이포·넓은 여백. 젊고 트렌디한 감각</span>
+              <span class="pv-btns"><span class="pv-btn">네이버 예약</span><span class="pv-btn o">전화</span></span>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-letter cl-c" aria-hidden="true">C</span>
+            <h2 class="serif">모던 · 감각</h2>
+            <span class="en">Modern Fresh</span>
+            <p class="desc">화이트 베이스에 <b>생생한 초록</b>을 대담하게. 큰 타이포·넓은 여백·각진 형태로 트렌디하고 세련된 무드예요. 젊은 감각.</p>
+            <div class="swatches" aria-hidden="true">
+              <span class="sw" style="background:#FFFFFF"></span>
+              <span class="sw" style="background:#E8F9F0"></span>
+              <span class="sw" style="background:#52D19A"></span>
+              <span class="sw" style="background:#2D6A4F"></span>
+              <span class="sw" style="background:#0F3D2E"></span>
+            </div>
+            <a class="go" href="c-modern.html" target="_blank" rel="noopener">C안 열어보기 <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 오너용 안내 -->
+      <div class="notes wrap">
+        <div class="notes-box">
+          <h3>3개 다 아직 채울 게 있어요 (실제 반영 전 준비물)</h3>
+          <ul>
+            <li><b>실제 사진</b> — 부스·내부 사진 자리(회색 박스)에 넣으면 완성도 확 올라가요.</li>
+            <li><b>가격 안내</b> — 지금은 "상담·예약 시 안내"로 비워둠. 공개할 요금 있으면 넣기.</li>
+            <li><b>로고 이미지</b> — 현재는 임시 아이콘. 실제 로고 나오면 교체.</li>
+            <li><b>지도 임베드</b> — 위치 박스에 네이버 지도 코드 넣으면 실제 지도로 바뀜.</li>
+            <li><b>폰트</b> — 인터넷 폰트라 오프라인/일부 환경에선 안 뜰 수 있음(오너 확인 필요).</li>
+            <li><b>전화·예약·인스타 링크</b> — 확정 정보로 연결됨. 그대로 작동해요.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="line" aria-hidden="true"></div>
+    뮤즈와인드 사운드 · 서울 금천구 가산디지털1로 30 지하1층 B105·106호<br />
+    <a href="tel:010-3597-7969">010-3597-7969</a> · 화~일 12:00–21:00 · 월 휴무<br />
+    <a href="https://www.instagram.com/muzewind_sound/" target="_blank" rel="noopener">@muzewind_sound</a>
+  </footer>
+
+</div>
+</body>
+</html>
